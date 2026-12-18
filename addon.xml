@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon id="plugin.video.immich"
-       version="1.1.4"
+       version="1.1.5"
        name="Immich"
        provider-name="Immich">
     <requires>
@@ -19,7 +19,7 @@
             <icon>resources/icon.png</icon>
             <fanart>resources/fanart.jpg</fanart>
         </assets>
-        <news lang="en_GB">Support for the Immich 3.x API and the new "Albums by Timeline" view</news>
-        <news lang="ru_RU">Поддержка API Immich 3.x и новый раздел «Альбомы по хронологии»</news>
+        <news lang="en_GB">Support for Immich 3.x/4.x API and the "Albums by Timeline" view</news>
+        <news lang="ru_RU">Поддержка API Immich 3.x/4.x и раздел «Альбомы по хронологии»</news>
     </extension>
 </addon>

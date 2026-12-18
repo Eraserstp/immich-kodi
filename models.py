@@ -133,7 +133,7 @@ class ItemAsset:
     isArchived: bool = False
     isTrashed: bool = False
     visibility: Optional[str] = None
-    duration: Optional[str] = None
+    duration: Optional[object] = None
     exifInfo: ExifInfo = field(default_factory=ExifInfo)
     libraryId: Optional[str] = None
     livePhotoVideoId: Optional[str] = None
@@ -142,7 +142,6 @@ class ItemAsset:
     isOffline: bool = False
     hasMetadata: bool = True
     duplicateId: Optional[str] = None
-    resized: bool = False
     owner: Optional[User] = None
     tags: Optional[List[str]] = None
     unassignedFaces: Optional[List[str]] = None

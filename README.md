@@ -18,8 +18,8 @@ An unofficial Kodi addon for browsing photos and videos stored in
 ## Requirements
 
 - Kodi 19 (Matrix) or newer (`xbmc.python` 3.0.0).
-- Immich 3.x; the addon is tested against Immich 3.3.3. Legacy API fallbacks
-  exist for older servers, but they are not the primary target.
+- Immich 3.x and 4.x; the addon is tested against Immich 3.3.3 and 4.0.0.
+  Legacy API fallbacks exist for older servers, but they are not the primary target.
 - Network access from the Kodi device to the Immich server.
 
 ## Installation
@@ -51,7 +51,7 @@ An unofficial Kodi addon for browsing photos and videos stored in
 
 The following changes were made under the maintainer's control.
 
-### Immich 3.x API compatibility
+### Immich 3.x/4.x API compatibility
 
 The initial compatibility patch series was authored by
 [t-berst](https://github.com/t-berst) in the `fix/support-immich-v3.3.3` branch
@@ -71,6 +71,8 @@ Further compatibility work in this fork:
 - Search uses the current `filter` object and cursor pagination, with a fallback
   to the legacy `albumIds`/`tagIds`/`page` parameters for Immich < 3.2.
 - Trashed assets are explicitly excluded from the new filter-based searches.
+- All searches (albums, tags, timeline, slideshow) use the current `filter`/`cursor`
+  API with `nextCursor`; the legacy `page`/`nextPage` fallback remains for older servers.
 - Albums use the `video/playback` endpoint for encoded videos and the original
   media endpoint for images.
 

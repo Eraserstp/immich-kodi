@@ -42,34 +42,47 @@ def slideshow():
         "x-api-key": API_KEY,
         "Content-Type": "application/json",
     }
-    conn.request(
-        "POST",
-        "/api/search/metadata",
-        body=json.dumps(
-            {
-                "takenBefore": b.strftime("%Y-%m-%dT23:59:59.000Z"),
-                "takenAfter": a.strftime("%Y-%m-%dT00:00:00.000Z"),
-                "page": 1,
-                "withExif": True,
-            }
-        ),
-        headers=headers,
-    )
-    resp = json.loads(conn.getresponse().read().decode("utf-8"))
+    search_filter = {
+        "takenAt": {
+            "gte": a.strftime("%Y-%m-%dT00:00:00.000Z"),
+            "lt": b.strftime("%Y-%m-%dT23:59:59.999Z"),
+        },
+        "trashedAt": {"eq": None},
+    }
 
     playlist = xbmc.PlayList(1)
-    for i in resp:
-        playlist.add(
-            get_playback(
-                i["id"],
-                i.get("type"),
-                (i.get("exifInfo") or {}).get("projectionType"),
-            ),
-            xbmcgui.ListItem(
-                strftime_polyfill(
-                    iso8601.parse_date(i["localDateTime"][:-5]),
-                    datelong + " " + timestamp,
-                )
-            ),
-            False,
+    cursor = None
+    while True:
+        body = {"filter": search_filter, "size": 1000, "withExif": True}
+        if cursor:
+            body["cursor"] = cursor
+        conn.request(
+            "POST",
+            "/api/search/metadata",
+            body=json.dumps(body),
+            headers=headers,
         )
+        response = conn.getresponse()
+        if response.status != 200:
+            break
+        payload = json.loads(response.read().decode("utf-8"))
+        block = payload.get("assets") or {}
+        items = block.get("items") or []
+        for i in items:
+            playlist.add(
+                get_playback(
+                    i["id"],
+                    i.get("type"),
+                    (i.get("exifInfo") or {}).get("projectionType"),
+                ),
+                xbmcgui.ListItem(
+                    strftime_polyfill(
+                        iso8601.parse_date(i["localDateTime"][:-5]),
+                        datelong + " " + timestamp,
+                    )
+                ),
+                False,
+            )
+        cursor = block.get("nextCursor")
+        if not items or not cursor:
+            break
